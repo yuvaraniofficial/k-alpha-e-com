@@ -1,0 +1,113 @@
+.video-learning-section {
+  padding: 8rem 0;
+  position: relative;
+  z-index: 2;
+  background: var(--color-bg-light);
+}
+
+.video-panels-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 3rem;
+}
+
+.video-panel {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.video-panel:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  /* The glow color is passed via CSS variable inline in JSX */
+}
+
+.video-thumbnail-container {
+  position: relative;
+  width: 100%;
+  height: 250px;
+  overflow: hidden;
+}
+
+.video-thumbnail {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.video-panel:hover .video-thumbnail {
+  transform: scale(1.05);
+}
+
+.video-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.video-panel:hover .video-overlay {
+  opacity: 1;
+}
+
+.play-btn {
+  background: var(--panel-color);
+  color: #fff;
+  border: none;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 20px var(--panel-color);
+  transform: scale(0.8);
+  transition: transform 0.3s ease;
+}
+
+.video-panel:hover .play-btn {
+  transform: scale(1);
+}
+
+.video-info {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.video-title {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  color: var(--color-white);
+  font-family: var(--font-heading);
+}
+
+.video-description {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 2rem;
+  flex-grow: 1;
+}
+
+.watch-preview-btn {
+  width: 100%;
+  border-color: var(--panel-color);
+}
+
+.watch-preview-btn:hover {
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: 0 0 15px rgba(255,255,255,0.1);
+}
